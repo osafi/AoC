@@ -1,6 +1,5 @@
-Array.prototype.sum = function () {
-  return this.reduce((acc, val) => acc + val, 0);
-}
+const { sum } = require('../../utils/array');
+const { lines } = require('../../utils/string');
 
 // A: Rock, B: Paper, C: Scissors
 // X: Rock, Y: Paper, Z: Scissors
@@ -17,10 +16,10 @@ const part1Lookup = {
   "A Z": 3 + 0,
   "B Z": 3 + 6,
   "C Z": 3 + 3,
-}
+};
 
 function part1(input) {
-  return input.split("\n").map(round => part1Lookup[round]).sum();
+  return sum(lines(input).map(round => part1Lookup[round]));
 }
 
 const part2Lookup = {
@@ -33,10 +32,10 @@ const part2Lookup = {
   "A Z": 6 + 2,
   "B Z": 6 + 3,
   "C Z": 6 + 1,
-}
+};
 
 function part2(input) {
-  return input.split("\n").map(round => part2Lookup[round]).sum();
+  return sum(lines(input).map(round => part2Lookup[round]));
 }
 
 module.exports = {part1, part2};

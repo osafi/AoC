@@ -1,22 +1,11 @@
+const { count } = require('../../utils/array');
+const { range } = require('../../utils/number');
+
 function parseLines(input) {
     return input.split("\n").map(range => {
-        const match = range.match(/(\d+),(\d+) -> (\d+),(\d+)/)
+        const match = range.match(/(\d+),(\d+) -> (\d+),(\d+)/);
         return {x1: +match[1], y1: +match[2], x2: +match[3], y2: +match[4]};
     });
-}
-
-function* range(start, stop, step = 1) {
-    if (stop == null) {
-        stop = start;
-        start = 0;
-    }
-    for (let i = start; step > 0 ? i < stop : i > stop; i += step) {
-        yield i;
-    }
-}
-
-Array.prototype.count = function (predicate) {
-    return this.filter(predicate).length;
 }
 
 function solve(lines) {
@@ -46,7 +35,7 @@ function solve(lines) {
         }
     });
 
-    return Object.values(pointCoveredCount).count(coverCount => coverCount > 1);
+    return count(Object.values(pointCoveredCount), coverCount => coverCount > 1);
 }
 
 function part1(input) {

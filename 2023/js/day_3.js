@@ -1,9 +1,8 @@
-Array.prototype.sum = function () {
-  return this.reduce((acc, val) => acc + val, 0);
-}
+const { sum } = require('../../utils/array');
+const { lines } = require('../../utils/string');
 
-function findAll(lines, regex) {
-  return lines.flatMap((l, lineNum) => 
+function findAll(inputLines, regex) {
+  return inputLines.flatMap((l, lineNum) => 
     [...l.matchAll(regex)].map(match => ({
       part: Number(match[0]),
       start: match.index,
@@ -20,24 +19,28 @@ function isAdjacent(match1, match2) {
 }
 
 function part1(input) {
-  const partNumbers = findAll(input.split("\n"), /\d+/g);
-  const symbols = findAll(input.split("\n"), /[^.\d]/g);
+  const inputLines = lines(input);
+  const partNumbers = findAll(inputLines, /\d+/g);
+  const symbols = findAll(inputLines, /[^.\d]/g);
 
-  return partNumbers
-    .filter(partNum => symbols.some(symbol => isAdjacent(partNum, symbol)))
-    .map(partNum => partNum.part)
-    .sum();
+  return sum(
+    partNumbers
+      .filter(partNum => symbols.some(symbol => isAdjacent(partNum, symbol)))
+      .map(partNum => partNum.part)
+  );
 }
 
 function part2(input) {
-  const partNumbers = findAll(input.split("\n"), /\d+/g);
-  const gears = findAll(input.split("\n"), /\*/g);
+  const inputLines = lines(input);
+  const partNumbers = findAll(inputLines, /\d+/g);
+  const gears = findAll(inputLines, /\*/g);
 
-  return gears.map(gear => {
+  return sum(
+    gears.map(gear => {
       const adjacentNums = partNumbers.filter(part => isAdjacent(gear, part));
-      return adjacentNums.length === 2 ? adjacentNums[0].part * adjacentNums[1].part : 0
+      return adjacentNums.length === 2 ? adjacentNums[0].part * adjacentNums[1].part : 0;
     })
-    .sum();
+  );
 }
 
 module.exports = {part1, part2};

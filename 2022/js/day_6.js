@@ -1,15 +1,10 @@
-Array.prototype.windowed = function (size) {
-  return Array.from(
-      {length: this.length - (size - 1)},
-      (_, index) => this.slice(index, index + size)
-  )
-}
+const { windowed } = require('../../utils/array');
 
 function markerLocation(input, distinctCharacterLength) {
   return distinctCharacterLength +
-    [...input].windowed(distinctCharacterLength)
-              .map(l => new Set(l))
-              .findIndex(s => s.size === distinctCharacterLength);
+    windowed([...input], distinctCharacterLength)
+      .map(l => new Set(l))
+      .findIndex(s => s.size === distinctCharacterLength);
 }
 
 function part1(input) {

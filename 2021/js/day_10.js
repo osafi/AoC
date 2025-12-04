@@ -1,11 +1,5 @@
-Array.prototype.sum = function () {
-    return this.reduce((acc, val) => acc + val, 0);
-}
-Array.prototype.sorted = function (compareFn) {
-    let tmp = [...this];
-    tmp.sort(compareFn);
-    return tmp;
-}
+const { sum, sorted } = require('../../utils/array');
+const { lines } = require('../../utils/string');
 
 const symbols = {'[': ']', '{': '}', '(': ')', '<': '>'};
 
@@ -20,25 +14,27 @@ const balance = (line) => {
             break;
         }
     }
-    return {stack, illegalCharacter}
-}
+    return {stack, illegalCharacter};
+};
 
-const cost = {')': 3, ']': 57, '}': 1197, '>': 25137, '(': 1, '[': 2, '{': 3, '<': 4}
+const cost = {')': 3, ']': 57, '}': 1197, '>': 25137, '(': 1, '[': 2, '{': 3, '<': 4};
 
 function part1(input) {
-    return input.split("\n").map(line => cost[balance(line).illegalCharacter] || 0).sum()
+    return sum(lines(input).map(line => cost[balance(line).illegalCharacter] || 0));
 }
 
 function part2(input) {
-    const scores = input.split("\n")
-        .map(line => balance(line))
-        .filter(({illegalCharacter}) => !illegalCharacter)
-        .map(({stack}) =>
-            stack.reverse()
-                .map(openSymbol => cost[openSymbol])
-                .reduce((cost, closingCost) => cost * 5 + closingCost, 0)
-        )
-        .sorted((a, b) => a - b);
+    const scores = sorted(
+        lines(input)
+            .map(line => balance(line))
+            .filter(({illegalCharacter}) => !illegalCharacter)
+            .map(({stack}) =>
+                stack.reverse()
+                    .map(openSymbol => cost[openSymbol])
+                    .reduce((cost, closingCost) => cost * 5 + closingCost, 0)
+            ),
+        (a, b) => a - b
+    );
 
     return scores[Math.floor(scores.length / 2)];
 }

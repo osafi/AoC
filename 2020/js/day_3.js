@@ -1,22 +1,18 @@
-Array.prototype.count = function (predicate) {
-    return this.filter(predicate).length
-}
-
-Array.prototype.product = function () {
-    return this.reduce((acc, val) => acc * val, 1);
-}
+const { count, product } = require('../../utils/array');
 
 function treeEncounters(map, slope) {
     const input = map.split('\n')
-        .map(r => Array.from(r))
+        .map(r => Array.from(r));
 
-    const mapHeight = input.length
-    const mapWidth = input[0].length
+    const mapHeight = input.length;
+    const mapWidth = input[0].length;
     const [slopeX, slopeY] = slope;
 
-    return Array.from({length: mapHeight / slopeY})
-        .map((_, i) => input[i * slopeY][(i * slopeX) % mapWidth])
-        .count(symbol => symbol === '#')
+    return count(
+        Array.from({length: mapHeight / slopeY})
+            .map((_, i) => input[i * slopeY][(i * slopeX) % mapWidth]),
+        symbol => symbol === '#'
+    );
 }
 
 function part1(input) {
@@ -25,7 +21,7 @@ function part1(input) {
 
 function part2(input) {
     const slopes = [[1, 1], [3, 1], [5, 1], [7, 1], [1, 2]];
-    return slopes.map(s => treeEncounters(input, s)).product();
+    return product(slopes.map(s => treeEncounters(input, s)));
 }
 
 module.exports = {part1, part2};

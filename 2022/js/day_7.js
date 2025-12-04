@@ -1,15 +1,11 @@
-Array.prototype.sum = function () {
-  return this.reduce((acc, val) => acc + val, 0);
-}
-Array.prototype.min = function () {
-  return this.reduce((acc, val) => Math.min(acc, val));
-}
+const { sum, min } = require('../../utils/array');
+const { lines } = require('../../utils/string');
 
 function calculateDirectorySizes(input) {
   const dirSizes = {};
   const cwd = [];
 
-  for (const line of input.split("\n")) {
+  for (const line of lines(input)) {
     if (line.startsWith("$ ls") || line.startsWith("dir")) {
       continue;
     }
@@ -34,14 +30,14 @@ function calculateDirectorySizes(input) {
 
 function part1(input) {
   const dirSizes = calculateDirectorySizes(input);
-  return Object.values(dirSizes).filter(dirSize => dirSize < 100000).sum()
+  return sum(Object.values(dirSizes).filter(dirSize => dirSize < 100000));
 }
 
 function part2(input) {
   const dirSizes = calculateDirectorySizes(input);
   const spaceAvailable = 70000000 - dirSizes['/'];
   const spaceNeeded = 30000000 - spaceAvailable;
-  return Object.values(dirSizes).filter(dirSize => dirSize >= spaceNeeded).min()
+  return min(Object.values(dirSizes).filter(dirSize => dirSize >= spaceNeeded));
 }
 
 module.exports = {part1, part2};

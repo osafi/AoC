@@ -1,6 +1,5 @@
-Array.prototype.sum = function () {
-    return this.reduce((acc, val) => acc + val, 0);
-}
+const { sum } = require('../../utils/array');
+
 Array.zeroed = (length) => Array(length).fill(0);
 
 function solve(input, days) {
@@ -17,11 +16,11 @@ function solve(input, days) {
             } else {
                 newTimersByDay[day - 1] += timers;
             }
-        })
+        });
         timersByDay = newTimersByDay;
-    })
+    });
 
-    return timersByDay.sum();
+    return sum(timersByDay);
 }
 
 function part1(input) {
